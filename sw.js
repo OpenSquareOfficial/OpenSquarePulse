@@ -6,7 +6,7 @@
 // Cache storage is shared by every project on the same domain, so only
 // caches with this prefix may be deleted.
 const PREFIX = 'open-square-pulse-';
-const CACHE = `${PREFIX}v1`;
+const CACHE = `${PREFIX}v2`;
 const FILES = ['./', 'index.html', 'style.css', 'script.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 const URLS = new Set(FILES.map(file => new URL(file, self.location).href));
 

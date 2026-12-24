@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Open Square Pulse</title>
+  <meta name="description" content="Open Square Pulse: record income, sales and expenses, and see how your business is performing. Understand. Analyze. Grow.">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Pulse">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="Open Square Pulse, go to overview">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text lockup"><span>OPEN <b>SQUARE</b></span><strong>Pulse</strong></span>
+    </a>
+    <nav class="side-nav" aria-label="Main"></nav>
+    <div class="side-install">
+      <button class="btn side-btn" type="button" data-install hidden>Install app</button>
+    </div>
+    <div class="side-foot">
+      <p class="business-name" data-business></p>
+      <p>Data is saved only in this browser.</p>
+      <p class="tagline">Understand. Analyze. Grow.</p>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Open Square Pulse, go to overview">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>Pulse</strong><span data-business>by Open Square</span></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="icon-btn on-dark" type="button" data-install data-install-icon aria-label="Install app" hidden></button>
+      <a class="icon-btn on-dark" href="#settings" aria-label="Settings" data-settings-link></a>
+      <button class="btn btn-primary btn-sm" type="button" data-action="add">Add record</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <div class="notices" id="notices"></div>
+    <main id="view" tabindex="-1">
+      <p class="boot">Loading your records…</p>
+      <noscript><p class="boot">Open Square Pulse needs JavaScript. Turn it on in your browser settings and reload.</p></noscript>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Main"></nav>
+
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
