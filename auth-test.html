@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Square | Account System</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    min-height:100vh;
+    background:#090909;
+    color:#fff;
+    font-family:Arial,sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+}
+
+.container{
+    width:100%;
+    max-width:440px;
+    background:#121212;
+    border:1px solid #292929;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 20px 70px #0009;
+}
+
+.brand{
+    color:#ff3333;
+    font-size:19px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:32px;
+}
+
+.brand span{color:white}
+
+.tag{
+    color:#ff4545;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:12px;
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:10px;
+    letter-spacing:-.7px;
+}
+
+.subtitle{
+    color:#929292;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.field{margin-bottom:16px}
+
+label{
+    display:block;
+    color:#c9c9c9;
+    font-size:12px;
+    margin-bottom:8px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    background:#1b1b1b;
+    border:1px solid #353535;
+    border-radius:10px;
+    color:white;
+    font-size:14px;
+    outline:none;
+    transition:.2s;
+}
+
+input:focus{
+    border-color:#ff3333;
+    box-shadow:0 0 0 3px #ff33331a;
+}
+
+input::placeholder{color:#666}
+
+button{
+    width:100%;
+    padding:15px;
+    border:0;
+    border-radius:10px;
+    background:#e52e2e;
+    color:white;
+    font-weight:bold;
+    font-size:14px;
+    cursor:pointer;
+    transition:.2s;
+    margin-top:10px;
+}
+
+button:hover{background:#ff4141}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+button.secondary{
+    background:#242424;
+    border:1px solid #393939;
+}
+button.secondary:hover{background:#303030}
+
+.switch{
+    text-align:center;
+    color:#929292;
+    font-size:13px;
+    margin-top:23px;
+}
+
+.switch button{
+    width:auto;
+    padding:0;
+    margin:0;
+    background:none;
+    color:#ff4545;
+    font-size:13px;
+}
+
+#status{
+    display:none;
+    padding:13px;
+    margin-top:19px;
+    border-radius:9px;
+    background:#202020;
+    color:#ddd;
+    font-size:13px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
+
+#status.error{border:1px solid #a83232;color:#ff8a8a}
+#status.success{border:1px solid #286b46;color:#8ce0a9}
+
+.view{display:none}
+.view.active{display:block}
+
+.icon{
+    width:58px;
+    height:58px;
+    border-radius:17px;
+    background:#292020;
+    color:#ff4141;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:27px;
+    margin-bottom:24px;
+}
+
+.account-box{
+    background:#1b1b1b;
+    border:1px solid #303030;
+    border-radius:12px;
+    padding:17px;
+    margin-top:22px;
+}
+
+.account-row{
+    margin-bottom:15px;
+    overflow-wrap:anywhere;
+}
+
+.account-row:last-child{margin-bottom:0}
+
+.account-row small{
+    display:block;
+    color:#888;
+    margin-bottom:6px;
+    font-size:11px;
+}
+
+.account-row strong{
+    font-size:13px;
+    font-weight:500;
+}
+
+.note{
+    color:#707070;
+    font-size:11px;
+    line-height:1.7;
+    text-align:center;
+    margin-top:25px;
+}
+
+.hidden{display:none!important}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">OPEN <span>SQUARE</span></div>
+
+    <!-- SIGNUP -->
+    <section id="signupView" class="view active">
+        <div class="tag">CREATE YOUR ACCOUNT</div>
+        <h1>Join Open Square.</h1>
+        <p class="subtitle">
+            Create your account to access your Open Square products.
+        </p>
+
+        <form id="signupForm">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" type="text"
+                    placeholder="Choose a username"
+                    autocomplete="username"
+                    minlength="3" maxlength="20"
+                    required>
+            </div>
+
+            <div class="field">
+                <label for="signupEmail">Email address</label>
+                <input id="signupEmail" type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email" required>
+            </div>
+
+            <div class="field">
+                <label for="signupPassword">Password</label>
+                <input id="signupPassword" type="password"
+                    placeholder="Minimum 8 characters"
+                    autocomplete="new-password"
+                    minlength="8" required>
+            </div>
+
+            <div class="field">
+                <label for="confirmPassword">Confirm password</label>
+                <input id="confirmPassword" type="password"
+                    placeholder="Enter your password again"
+                    autocomplete="new-password" required>
+            </div>
+
+            <button id="signupBtn" type="submit">
+                Create Account
+            </button>
+        </form>
+
+        <div class="switch">
+            Already have an account?
+            <button type="button" onclick="showView('loginView')">
+                Log in
+            </button>
+        </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="loginView" class="view">
+        <div class="tag">WELCOME BACK</div>
+        <h1>Log in.</h1>
+        <p class="subtitle">
+            Continue using your Open Square account.
+        </p>
+
+        <form id="loginForm">
+            <div class="field">
+                <label for="loginEmail">Email address</label>
+                <input id="loginEmail" type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email" required>
+            </div>
+
+            <div class="field">
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password"
+                    placeholder="Your password"
+                    autocomplete="current-password" required>
+            </div>
+
+            <button id="loginBtn" type="submit">Log In</button>
+        </form>
+
+        <div class="switch">
+            Don't have an account?
+            <button type="button" onclick="showView('signupView')">
+                Sign up
+            </button>
+        </div>
+    </section>
+
+    <!-- EMAIL CONFIRMATION -->
+    <section id="verifyView" class="view">
+        <div class="icon">✉</div>
+        <div class="tag">EMAIL VERIFICATION</div>
+        <h1>Check your inbox.</h1>
+        <p class="subtitle">
+            We've sent a verification link to:
+        </p>
+
+        <div class="account-box">
+            <strong id="verifyEmail">your email</strong>
+        </div>
+
+        <p class="subtitle" style="margin-top:20px;margin-bottom:5px">
+            Open the email and follow its verification link.
+            Once verified, return here and log in.
+        </p>
+
+        <button id="resendBtn" type="button" class="secondary">
+            Resend Verification Email
+        </button>
+
+        <button type="button" onclick="showView('loginView')">
+            Go to Login
+        </button>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="accountView" class="view">
+        <div class="tag">ACCOUNT DASHBOARD</div>
+        <h1>You're signed in.</h1>
+        <p class="subtitle">
+            Your Open Square account is connected successfully.
+        </p>
+
+        <div class="account-box">
+            <div class="account-row">
+                <small>USERNAME</small>
+                <strong id="accountUsername">-</strong>
+            </div>
+
+            <div class="account-row">
+                <small>EMAIL ADDRESS</small>
+                <strong id="accountEmail">-</strong>
+            </div>
+
+            <div class="account-row">
+                <small>USER ID</small>
+                <strong id="accountId">-</strong>
+            </div>
+        </div>
+
+        <button id="logoutBtn" type="button">Log Out</button>
+    </section>
+
+    <div id="status"></div>
+
+    <p class="note">
+        OPEN SQUARE · BUILD. INNOVATE. SIMPLIFY.<br>
+        Temporary authentication testing environment.
+    </p>
+
+</div>
+
+<script>
+// =======================================
+// SUPABASE CONFIGURATION
+// =======================================
+
+const SUPABASE_URL =
+    "https://bcjeuwlwtijohbhpksab.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_dCoZPUj0heq6waJn4nSnUQ_R5haEceB";
+
+const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// =======================================
+// HELPERS
+// =======================================
+
+const $ = id => document.getElementById(id);
+
+let pendingEmail = "";
+
+function showView(viewId) {
+    document.querySelectorAll(".view").forEach(view => {
+        view.classList.remove("active");
+    });
+
+    $(viewId).classList.add("active");
+    hideStatus();
+}
+
+function showStatus(message, type = "") {
+    const status = $("status");
+    status.textContent = message;
+    status.className = type;
+    status.style.display = "block";
+}
+
+function hideStatus() {
+    $("status").style.display = "none";
+    $("status").textContent = "";
+    $("status").className = "";
+}
+
+function setLoading(button, loading, text) {
+    button.disabled = loading;
+    button.textContent = loading ? "Please wait..." : text;
+}
+
+function clearSignupForm() {
+    $("signupForm").reset();
+}
+
+function clearLoginPassword() {
+    $("loginPassword").value = "";
+}
+
+function displayAccount(user) {
+    if (!user) return;
+
+    const username =
+        user.user_metadata?.display_name || "Not provided";
+
+    $("accountUsername").textContent = username;
+    $("accountEmail").textContent = user.email || "";
+    $("accountId").textContent = user.id || "";
+
+    showView("accountView");
+}
+
+// =======================================
+// SIGNUP
+// =======================================
+
+$("signupForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const username = $("username").value.trim();
+    const email = $("signupEmail").value.trim();
+    const password = $("signupPassword").value;
+    const confirm = $("confirmPassword").value;
+
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+        showStatus(
+            "Username must be 3–20 characters and contain only letters, numbers or underscores.",
+            "error"
+        );
+        return;
+    }
+
+    if (password.length < 8) {
+        showStatus("Password must contain at least 8 characters.", "error");
+        return;
+    }
+
+    if (password !== confirm) {
+        showStatus("Your passwords do not match.", "error");
+        return;
+    }
+
+    const button = $("signupBtn");
+    setLoading(button, true, "Create Account");
+    hideStatus();
+
+    try {
+        const { data, error } = await client.auth.signUp({
+            email,
+            password,
+            options: {
+                data: {
+                    display_name: username
+                },
+                emailRedirectTo:
+                    window.location.origin +
+                    window.location.pathname
+            }
+        });
+
+        if (error) throw error;
+
+        // Supabase may return an empty identities array
+        // for an email address that is already registered.
+        if (
+            data.user &&
+            Array.isArray(data.user.identities) &&
+            data.user.identities.length === 0
+        ) {
+            clearSignupForm();
+            showView("loginView");
+            showStatus(
+                "This email may already have an account. Please log in instead.",
+                "error"
+            );
+            return;
+        }
+
+        pendingEmail = email;
+
+        clearSignupForm();
+
+        if (data.session) {
+            displayAccount(data.user);
+            showStatus("Your account was created successfully!", "success");
+        } else {
+            $("verifyEmail").textContent = email;
+            showView("verifyView");
+            showStatus(
+                "Verification email sent. Please check your inbox.",
+                "success"
+            );
+        }
+
+    } catch (error) {
+        showStatus(error.message || "Something went wrong.", "error");
+    } finally {
+        setLoading(button, false, "Create Account");
+    }
+});
+
+// =======================================
+// RESEND VERIFICATION
+// =======================================
+
+$("resendBtn").addEventListener("click", async () => {
+    if (!pendingEmail) return;
+
+    const button = $("resendBtn");
+    setLoading(button, true, "Resend Verification Email");
+
+    try {
+        const { error } = await client.auth.resend({
+            type: "signup",
+            email: pendingEmail,
+            options: {
+                emailRedirectTo:
+                    window.location.origin +
+                    window.location.pathname
+            }
+        });
+
+        if (error) throw error;
+
+        showStatus("A new verification email has been requested.", "success");
+
+    } catch (error) {
+        showStatus(error.message, "error");
+    } finally {
+        setLoading(button, false, "Resend Verification Email");
+    }
+});
+
+// =======================================
+// LOGIN
+// =======================================
+
+$("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const email = $("loginEmail").value.trim();
+    const password = $("loginPassword").value;
+
+    const button = $("loginBtn");
+    setLoading(button, true, "Log In");
+    hideStatus();
+
+    try {
+        const { data, error } = await client.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) throw error;
+
+        clearLoginPassword();
+        displayAccount(data.user);
+
+        showStatus("Login successful!", "success");
+
+    } catch (error) {
+        clearLoginPassword();
+        showStatus(error.message || "Login failed.", "error");
+    } finally {
+        setLoading(button, false, "Log In");
+    }
+});
+
+// =======================================
+// LOGOUT
+// =======================================
+
+$("logoutBtn").addEventListener("click", async () => {
+    const button = $("logoutBtn");
+    setLoading(button, true, "Log Out");
+
+    try {
+        const { error } = await client.auth.signOut();
+
+        if (error) throw error;
+
+        $("loginForm").reset();
+        showView("loginView");
+        showStatus("You have successfully logged out.", "success");
+
+    } catch (error) {
+        showStatus(error.message, "error");
+    } finally {
+        setLoading(button, false, "Log Out");
+    }
+});
+
+// =======================================
+// SESSION CHECK
+// =======================================
+
+async function checkSession() {
+    try {
+        const { data, error } = await client.auth.getSession();
+
+        if (error) throw error;
+
+        if (data.session) {
+            displayAccount(data.session.user);
+        } else {
+            showView("signupView");
+        }
+    } catch (error) {
+        showView("signupView");
+        showStatus("Authentication initialization failed: " + error.message, "error");
+    }
+}
+
+// =======================================
+// AUTH STATE
+// =======================================
+
+client.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_IN" && session) {
+        displayAccount(session.user);
+    }
+
+    if (event === "SIGNED_OUT") {
+        showView("loginView");
+    }
+});
+
+checkSession();
+</script>
+
+</body>
+</html>
